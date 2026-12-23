@@ -75,54 +75,21 @@
 ## 코딩 컨벤션
 
 - 네임스페이스: AircraftExpansion
-- Harmony 패치: src/AircraftExpansion/Patches/
-- 데이터 정의: src/AircraftExpansion/Data/
 - 플러그인 진입점: src/AircraftExpansion/Plugin.cs
 
 ---
 
-## 구현 상태
+## 구현 상태 (2.0)
 
-### 비행기 공간 확장 업그레이드 (Imp_AircraftExpansion)
+`src/AircraftExpansion/AircraftUpgrades.cs`가 `Imp_MudHutExpansion`을 복제해 공사 카드 네 장을 만든다. ModCore와 JSON은 쓰지 않는다.
 
-새로 생성된 EnvImprovement 카드로, 비행기에 공간을 확장합니다.
-
-| 속성 | 값 |
-| ---- | -- |
-| 카드명 | Imp_AircraftExpansion |
-| UniqueID | `f35e8923e19646a2b5cd510be52c4563` |
-| CardType | EnvImprovement (10) |
-| JSON 경로 | `src/AircraftExpansion/Data/CardData/Imp_AircraftExpansion.json` |
-
-#### 이미지 파일 설정
-
-이미지 파일은 `src/AircraftExpansion/Data/Resource/Texture2D/` 폴더에 배치합니다:
-
-- 파일명: `Imp_AircraftExpansion.png` (또는 .jpg, .jpeg)
-- 파일명(확장자 제외)이 스프라이트 이름이 됩니다
-- JSON의 `CardImageWarpData`에서 이 이름을 참조합니다
-
-#### 런타임 동작
-
-`AircraftModifications.SetupAircraftExpansionUpgrade()` 메서드가:
-
-1. 진흙 오두막 확장(MudHutExpansion)의 인벤토리 슬롯을 복사
-2. 비행기에 이 업그레이드를 환경 개선 목록에 추가
-
-#### 빌드 및 배포
-
-```bash
-cd src/AircraftExpansion
-dotnet build --configuration Release
-```
-
-빌드 출력:
-
-- `bin/Release/net48/AircraftExpansion.dll` - 플러그인 DLL
-- `bin/Release/net48/CardData/` - 카드 데이터 JSON
-- `bin/Release/net48/Resource/Texture2D/` - 이미지 파일
-
-자동으로 `BepInEx/plugins/AircraftExpansion/` 폴더에 복사됩니다.
+- 게임은 공사 카드 한 장의 모든 단계에 같은 시간을 매기고 부산물도 마지막 단계에서만 준다. 그래서 Stage 1, 2-5, 6-8, 9를 카드 네 장으로 나누었다.
+- 방 크기는 `RemotePassiveEffects`의 `WeightCapacityModifier`로 늘린다. 대상은 `PlaneCrash`가 아니라 환경 카드 `Env_CrashedPlane`이다.
+- `CardsOnBoard` 같은 해금 조건이 하나도 없는 개선 카드는 `GetUnlockConditions`가 null을 돌려주어 영영 나타나지 않는다. 1.0에서 카드가 뜨지 않은 원인이다.
+- `CardOnBoardCondition`과 `CardIsOnBoard`는 개선 카드라면 완성된 것만 센다. 앞 공사를 조건으로 걸 수 있는 까닭이다.
+- 카드의 UniqueID는 저장 파일에 남으므로 바꾸지 않는다.
+- 백색 벽은 여러 집이 함께 쓰는 카드라 비행기에서만 벽면 마감을 요구하게 만들 수 없다. 그래서 조건 없이 설치할 수 있게 두었다.
+- 게임 데이터의 한국어 이름은 `"한국어 "`처럼 끝에 공백이 있다.
 
 ---
 

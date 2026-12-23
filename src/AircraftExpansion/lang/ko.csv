@@ -1,0 +1,8 @@
+Imp_AircraftStripWall_CardName,비행기 내벽 해체
+Imp_AircraftStripWall_CardDescription,절벽 쪽 내벽을 뜯어낸다. 그 너머를 파면 방을 넓힐 수 있겠어.
+Imp_AircraftExcavation_CardName,절벽 굴착
+Imp_AircraftExcavation_CardDescription,뜯어낸 벽 너머의 흙을 파내 공간을 만든다.
+Imp_AircraftExpansion_CardName,비행기 확장
+Imp_AircraftExpansion_CardDescription,기둥을 세우고 틈을 점토로 막는다. 이제 제대로 된 방이다.
+Imp_AircraftWallFinish_CardName,확장된 방 벽면 마감
+Imp_AircraftWallFinish_CardDescription,흙벽에 석회를 발라 흙먼지가 덜 떨어지게 한다.
