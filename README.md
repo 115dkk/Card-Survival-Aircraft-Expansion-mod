@@ -2,36 +2,27 @@
 
 Card Survival: Tropical Island 게임의 관광객 캐릭터용 비행기 거처 확장 모드입니다.
 
-## 프로젝트 목적
+## 기능
 
-1. **기존 업그레이드 활성화**: 게임에서 비행기에 적용이 막혀있던 흰 벽(White Washed Walls)과 가죽 바닥(Stitched-Hide Floor) 업그레이드를 사용 가능하게 합니다.
+추락한 비행기의 개선 탭에 공사 네 가지가 차례로 나옵니다. 앞 공사를 끝내야 다음 공사가 나옵니다.
 
-2. **공간 확장 시스템** (계획): 비행기 내벽을 해체하고 절벽을 굴착하여 거주 공간을 넓히는 새로운 업그레이드 단계를 추가합니다.
+| 공사 | 단계 | 단계당 시간 | 단계마다 필요한 것 | 결과 |
+|------|------|-------------|--------------------|------|
+| 비행기 내벽 해체 | 1 | 1시간 30분 | 날카로운 도끼 | 고철 조각 2~3개 |
+| 절벽 굴착 | 4 | 1시간 30분 | 삽 | 용량 +10kg, 마른 흙 12~16개 |
+| 비행기 확장 | 3 | 1시간 | 긴 막대기 3개와 노끈 2개(두 번), 점토 6개와 섬유 2개 | 용량 +20kg |
+| 확장된 방 벽면 마감 | 1 | 1시간 | 생석회 4개, 민물 0.8그릇 | 편안함(백색 벽의 60%) |
 
-## 구현 현황
+비행기의 용량은 40kg에서 70kg으로 늘어납니다.
 
-### 완료
-
-- [x] BepInEx 플러그인 기본 구조
-- [x] ModCore Loader 이벤트 연동
-- [x] 비행기에 흰 벽 업그레이드 추가
-- [x] 비행기에 가죽 바닥 업그레이드 추가
-- [x] 카드 덤프 도구 (CardDumper)
-
-### 예정
-
-- [ ] 비행기 공간 확장 Stage 1: 내벽 해체
-- [ ] 비행기 공간 확장 Stage 2-5: 초기 굴착
-- [ ] 비행기 공간 확장 Stage 6-7: 구조 보강
-- [ ] 비행기 공간 확장 Stage 8: 접합부 밀봉
-- [ ] 비행기 공간 확장 Stage 9: 벽면 마감
-- [ ] 흰 벽 업그레이드를 공간 확장 완료 조건에 연동
+백색 벽과 가죽 장식 바닥도 비행기에 설치할 수 있습니다. 원작의 비행기 개선 목록에 있던 '진흙 오두막 확장'은 효과가 진흙 오두막에만 적용되어 재료만 버리게 되므로 목록에서 뺐습니다.
 
 ## 요구 사항
 
 - Card Survival: Tropical Island (Steam)
 - BepInEx 5.x
-- ModCore (Pikachu-模组核心-ModCore)
+
+2.0부터 ModCore 없이 동작합니다.
 
 ## 프로젝트 구조
 
@@ -43,8 +34,10 @@ AircraftExpansion/
 ├── src/
 │   ├── AircraftExpansion/        # 메인 플러그인
 │   │   ├── Plugin.cs             # 진입점
-│   │   ├── Data/                 # 데이터 수정 로직
-│   │   └── Patches/              # Harmony 패치
+│   │   ├── AircraftUpgrades.cs   # 공사 카드 정의
+│   │   ├── ModLanguage.cs        # 번역 불러오기
+│   │   ├── Images/               # 카드 그림
+│   │   └── lang/                 # 번역 (ko, en)
 │   └── CardDumper/               # 디버깅용 덤프 도구
 ├── CLAUDE.md                     # 개발 참조 문서
 └── README.md
@@ -60,12 +53,6 @@ AircraftExpansion/
 |-----|------|
 | BepInEx.dll | BepInEx 플러그인 프레임워크 |
 | 0Harmony.dll | Harmony 패칭 라이브러리 |
-
-### ModCore (BepInEx/plugins/Pikachu-模组核心-ModCore/)
-
-| DLL | 용도 |
-|-----|------|
-| ModCore.dll | 모딩 API (데이터 로딩, WarpData 등) |
 
 ### Unity/Game (Card Survival - Tropical Island_Data/Managed/)
 
@@ -133,33 +120,21 @@ cd src/AircraftExpansion
 dotnet build -c Release
 ```
 
-### 3. 자동 배포
-
-빌드 성공 시 DLL이 자동으로 플러그인 폴더에 복사됩니다:
-- `BepInEx/plugins/AircraftExpansion/AircraftExpansion.dll`
+`-p:Deploy=true`를 붙이면 빌드한 파일을 게임의 `BepInEx/plugins/AircraftExpansion/`에 바로 설치합니다.
 
 ## 테스트
 
-### 1. 게임 실행
+### 1. 로그 확인
 
-Steam에서 게임을 실행합니다.
-
-### 2. 로그 확인
-
-`BepInEx/LogOutput.log`에서 플러그인 로드 확인:
+`BepInEx/LogOutput.log`에 다음 줄이 있으면 정상입니다.
 
 ```text
-[Info   :AircraftExpansion] Plugin Aircraft Expansion v1.0.0 is loaded!
-[Info   :AircraftExpansion] Found aircraft card: PlaneCrash (UniqueID: d20527131ef12624da48a0fd0e52cb11)
-[Info   :AircraftExpansion] Added improvement 'Imp_WhiteWashedWalls' to 'PlaneCrash'
-[Info   :AircraftExpansion] Added improvement 'Imp_StitchedHideFloor' to 'PlaneCrash'
+[Info   :Aircraft Expansion] Plane improvements: Imp_Door, Imp_HomeSign, Imp_AircraftStripWall, Imp_AircraftExcavation, Imp_AircraftExpansion, Imp_AircraftWallFinish, Imp_WhiteWashedWalls, Imp_StitchedHideFloor
 ```
 
-### 3. 게임 내 확인
+### 2. 게임 내 확인
 
-1. 관광객 캐릭터로 새 게임 시작 (또는 기존 저장 로드)
-2. 비행기 내부로 이동
-3. 업그레이드 메뉴에서 "백색 벽"과 "가죽 장식 바닥" 옵션 확인
+비행기 안에서 행동을 한 번 하면 개선 탭에 '비행기 내벽 해체'가 나옵니다.
 
 ### 4. 카드 덤프
 
