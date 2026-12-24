@@ -55,21 +55,19 @@ internal static class AircraftUpgrades
         var axe = Group("GpTag_AxeAdv");
         var shovel = Group("GpTag_Shovel");
 
-        var constructionArt = LoadSprite("Imp_AircraftExpansion"); // 방을 파고 받치는 두 공사가 함께 쓴다.
-
         // 1. 내벽 해체: 1시간 30분, 날카로운 도끼
-        var strip = Create(StripWallId, "Imp_AircraftStripWall", 6, Card("f6abfdb99d81cd14d8177280c9e7baa1").CardImage, plane,
+        var strip = Create(StripWallId, "Imp_AircraftStripWall", 6, LoadSprite("Imp_AircraftStripWall"), plane,
             Stage(Tool(axe, 1)));
         strip.BlueprintResult = new[] { new CardDrop(Card(MetalScrap), new Vector2Int(2, 3)) };
 
         // 2. 절벽 굴착: 1시간 30분씩 네 번, 삽
-        var dig = Create(ExcavateId, "Imp_AircraftExcavation", 6, constructionArt, strip,
+        var dig = Create(ExcavateId, "Imp_AircraftExcavation", 6, LoadSprite("Imp_AircraftExcavation"), strip,
             Stage(Tool(shovel, 2)), Stage(Tool(shovel, 2)), Stage(Tool(shovel, 2)), Stage(Tool(shovel, 2)));
         dig.BlueprintResult = new[] { new CardDrop(Card(DirtPile), new Vector2Int(12, 16)) };
         AddCapacity(dig, 10000f);
 
         // 3. 구조 보강과 접합부 밀봉: 1시간씩 세 번
-        var brace = Create(ReinforceId, "Imp_AircraftExpansion", 4, constructionArt, dig,
+        var brace = Create(ReinforceId, "Imp_AircraftExpansion", 4, LoadSprite("Imp_AircraftExpansion"), dig,
             Stage(Item(StickLong, 3), Item(CordFiber, 2)),
             Stage(Item(StickLong, 3), Item(CordFiber, 2)),
             Stage(Item(Clay, 6), Item(Fibers, 2)));
