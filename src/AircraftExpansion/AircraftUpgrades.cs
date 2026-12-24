@@ -8,7 +8,7 @@ using UnityEngine;
 namespace AircraftExpansion;
 
 /// <summary>
-/// 추락한 비행기에 방 확장 공사 네 가지와 집 업그레이드 두 가지를 추가한다.
+/// 추락한 비행기에 방 확장 공사 네 가지와 집 업그레이드 세 가지를 추가한다.
 ///
 /// 게임은 공사 카드 하나의 모든 단계에 같은 시간(BuildingDaytimeCost)을 매기고, 부산물도 마지막 단계에서만 준다.
 /// 그래서 단계마다 시간과 부산물이 다른 설계를 카드 여러 장으로 나누고, 앞 공사가 끝나야 다음 공사가 나오게 했다.
@@ -20,6 +20,8 @@ internal static class AircraftUpgrades
     private const string MudHutExpansion = "50820c24755986647a5fdc1ac29c2195";
     private const string WhiteWashedWalls = "359709c0f50d26a4fb50e82e26cdf57c";
     private const string StitchedHideFloor = "2afb6d1f2179a9742b38a4cb30d58e2d";
+    private const string SeaTrophy = "ea55e9284fef6944eb0d202080fd557b";
+    private const string HomeSign = "5818fb8dde656774dac9edaa52d5c0a0";
 
     private const string MetalScrap = "035841b923343024eafcbeece1775c4a";
     private const string DirtPile = "6d47888db6018d04ea562476cde60440";
@@ -84,8 +86,10 @@ internal static class AircraftUpgrades
         }).ToArray();
 
         // 원작의 '진흙 오두막 확장'도 비행기 목록에 있지만 효과가 오두막에만 적용되어 재료만 버리게 된다.
+        // 정착 엔딩의 집 표지판은 편안함이 1751을 넘어야 나온다. 오두막에서 얻는 편안함(벽, 바닥, 바다 트로피)을 비행기에도 모두 넣는다.
+        // 표지판은 원작 비행기 목록에도 있지만 다른 모드가 목록을 바꿔도 남도록 함께 확인한다.
         var improvements = plane.EnvironmentImprovements.Where(r => r != null && r.Card != template).ToList();
-        foreach (var card in new[] { strip, dig, brace, finish, whiteWalls, Card(StitchedHideFloor) })
+        foreach (var card in new[] { strip, dig, brace, finish, whiteWalls, Card(StitchedHideFloor), Card(SeaTrophy), Card(HomeSign) })
         {
             if (improvements.All(r => r.Card != card)) improvements.Add(new CardDataRef { Card = card });
         }
