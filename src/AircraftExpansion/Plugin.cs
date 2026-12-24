@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace AircraftExpansion;
 
-[BepInPlugin("AircraftExpansion", "Aircraft Expansion", "2.0.0")]
+[BepInPlugin("AircraftExpansion", "Aircraft Expansion", "2.1.0")]
 public class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log;

@@ -11,11 +11,21 @@ Card Survival: Tropical Island 게임의 관광객 캐릭터용 비행기 거처
 | 비행기 내벽 해체 | 1 | 1시간 30분 | 날카로운 도끼 | 고철 조각 2~3개 |
 | 절벽 굴착 | 4 | 1시간 30분 | 삽 | 용량 +10kg, 마른 흙 12~16개 |
 | 비행기 확장 | 3 | 1시간 | 긴 막대기 3개와 노끈 2개(두 번), 점토 6개와 섬유 2개 | 용량 +20kg |
-| 확장된 방 벽면 마감 | 1 | 1시간 | 생석회 4개, 민물 0.8그릇 | 편안함(백색 벽의 60%) |
+| 확장된 방 벽면 마감 | 1 | 1시간 | 생석회 4개, 민물 0.8그릇 | 편안감(백색 벽의 60%) |
 
 비행기의 용량은 40kg에서 70kg으로 늘어납니다.
 
-백색 벽과 가죽 장식 바닥도 비행기에 설치할 수 있습니다. 원작의 비행기 개선 목록에 있던 '진흙 오두막 확장'은 효과가 진흙 오두막에만 적용되어 재료만 버리게 되므로 목록에서 뺐습니다.
+백색 벽과 가죽 장식 바닥, 바다 트로피도 비행기에 설치할 수 있습니다. 원작의 비행기 개선 목록에 있던 '진흙 오두막 확장'은 효과가 진흙 오두막에만 적용되어 재료만 버리게 되므로 목록에서 뺐습니다.
+
+### 비행기에서 정착 엔딩 보기
+
+오두막으로 이사하지 않아도 비행기에서 정착 엔딩을 볼 수 있습니다. 아래 조건을 모두 채우고 비행기 안에서 행동을 한 번 하면 개선 탭에 '집 표지판'이 나옵니다. 표지판을 완성한 뒤 표지판에서 '새로운 삶을 받아들이다'를 고르면 엔딩이 나옵니다.
+
+- 섬에서 120일 생존
+- 결의 최대치(4000)
+- 비행기 안의 편안감이 최고 단계인 '최대'(1751 이상)
+
+원작 비행기에서도 표지판은 만들 수 있지만, 편안감을 올릴 공사가 문(150)뿐이라 1751을 넘기기 어렵습니다. 이 모드를 쓰면 문, 백색 벽, 벽면 마감, 가죽 장식 바닥, 바다 트로피로 875를 얻고, 나머지는 가구로 채우면 됩니다.
 
 ## 요구 사항
 
@@ -129,7 +139,7 @@ dotnet build -c Release
 `BepInEx/LogOutput.log`에 다음 줄이 있으면 정상입니다.
 
 ```text
-[Info   :Aircraft Expansion] Plane improvements: Imp_Door, Imp_HomeSign, Imp_AircraftStripWall, Imp_AircraftExcavation, Imp_AircraftExpansion, Imp_AircraftWallFinish, Imp_WhiteWashedWalls, Imp_StitchedHideFloor
+[Info   :Aircraft Expansion] Plane improvements: Imp_Door, Imp_HomeSign, Imp_AircraftStripWall, Imp_AircraftExcavation, Imp_AircraftExpansion, Imp_AircraftWallFinish, Imp_WhiteWashedWalls, Imp_StitchedHideFloor, Imp_SeaTrophy
 ```
 
 ### 2. 게임 내 확인
